@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 let lang=query.get('lang')==='en'?'en':'zh', phase=null, team='all', chosen=null, catalog=null;
-let lastCheck=0, loading=false, requestId=0, historyRequest=0, failed=false, timer;
+let lastCheck=0, lastAttempt=0, loading=false, requestId=0, historyRequest=0, failed=false, timer;
 const cache=new Map(), phases=['pre','post','archive'];
 const tx=(zh,en)=>lang==='en'?en:zh;
 const time=t=>new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',{timeZone:'Asia/Shanghai',
@@ -145,7 +145,7 @@ async function show(id,jump=false){
   if(jump&&n===requestId){$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'});}
 }
 async function load(manual=false){
-  if(loading)return;loading=true;labels();message();
+  if(loading)return;loading=true;lastAttempt=Date.now();labels();message();
   try{
     const next=validate(await json('/data/index.json'));
     if(catalog&&Date.parse(next.publishedAt)<Date.parse(catalog.publishedAt))throw Error('older index');
@@ -154,6 +154,7 @@ async function load(manual=false){
     const prev=chosen,before=selected()?.file;
     catalog=next;lastCheck=Date.now();
     const held=selected()?.file;
+    if(prev&&!held)phase=null;
     if(unchanged&&!failed){draw(true,true);}
     else draw(true,!!held&&held===before&&!failed);
     scheduleBoundary();
@@ -199,9 +200,16 @@ $('detail').onclick=async e=>{
     group.querySelector('.rt-quarter-detail')?.scrollIntoView({block:'nearest'});
  }
 };
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)return;
+// Revalidate the small index on return, including restored mobile tabs.
+// Coalesce focus, pageshow and visibility events. No background requests.
+function resume(){
+ if(document.hidden||loading)return;
+ const at=Date.now();
  if(catalog&&!failed){draw(true,true);scheduleBoundary();}
- if(Date.now()-lastCheck>=60000)load();
-});
+ if(at-Math.max(lastCheck,lastAttempt)>=60000)load();
+}
+document.addEventListener('visibilitychange',resume);
+window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
+window.addEventListener('focus',resume);
+window.addEventListener('online',resume);
 labels();load();
