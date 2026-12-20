@@ -991,3 +991,34 @@ body:has(.rt-layout) .masthead-right { margin-left:auto; }
 .rt-score-alerts b{font-weight:750}
 @media(max-width:480px){.rt-score-alerts{gap:3px 10px;padding:6px 8px;font-size:12px}}
 
+
+/* Live watchpoints: split player and team rows without changing the selection. */
+.rt-stage[data-brief="in"] .rt-stage-grid{gap:12px 20px}
+.rt-live-team-title{display:flex;align-items:center;gap:6px;min-height:30px;border-top:2px solid var(--ink);padding:3px 0}
+.rt-live-team-title b{margin-right:auto;color:var(--ink);font:700 15px/1.2 var(--core-sans)}
+.rt-live-team-title small,.rt-live-team-title span{font:600 11px/1.45 var(--core-sans);border-radius:3px;padding:1px 6px;color:var(--muted)}
+.rt-live-team-title [data-count-tone="positive"]{background:#ffebed;color:var(--watch-positive)}
+.rt-live-team-title [data-count-tone="negative"]{background:#e3effc;color:var(--watch-negative)}
+.rt-stage[data-brief="in"] .rt-live-receipt{font-variant-numeric:tabular-nums}
+.rt-stage[data-brief="in"] table{font-variant-numeric:tabular-nums}
+.rt-stage[data-brief="in"] table thead tr>:first-child,
+.rt-stage[data-brief="in"] table .rt-live-divider th{padding-left:5px;font-size:11px;font-weight:600;color:var(--ink);background:rgba(45,99,105,.065)}
+.rt-stage[data-brief="in"] table thead tr>:first-child{width:32%}
+.rt-stage[data-brief="in"] table thead tr>:last-child{width:24%}
+.rt-stage[data-brief="in"] table[data-team-syncing] thead tr>:first-child{width:40%}
+.rt-stage[data-brief="in"] table thead tr>:nth-child(2){width:17%;color:var(--ink);font-weight:700}
+.rt-stage[data-brief="in"] table tr[data-brief-key]>th{padding-left:5px;box-shadow:inset 2px 0 var(--watch-ink,transparent)}
+.rt-stage[data-brief="in"] table tr[data-brief-key]>td:nth-child(2){background:rgba(45,99,105,.04)}
+.rt-stage[data-brief="in"] table tr[data-brief-key] th span{color:var(--ink);font-size:12px;font-weight:600;line-height:1.3}
+.rt-live-player-stat{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.35}
+@container(max-width:340px){
+ .rt-stage[data-brief="in"] table tr[data-brief-key] th span,.rt-stage[data-brief="in"] .rt-live-player-stat{font-size:10.5px}
+ .rt-stage[data-brief="in"] table tr>*{padding-inline:1px}
+ .rt-stage[data-brief="in"] table thead tr>:first-child{width:30%}
+ .rt-stage[data-brief="in"] table thead tr>:nth-child(2){width:19%}
+ .rt-stage[data-brief="in"] table tr[data-brief-key] strong{font-size:11px}
+ .rt-stage[data-brief="in"] table tr[data-brief-key] strong[data-deviation]{padding-inline:0;font-size:10.5px}
+}
+
+@container(max-width:460px){.rt-stage[data-brief="in"] .rt-live-total{display:none}}
+@media(max-width:490px){.rt-stage[data-brief="in"] .rt-live-total{display:none}}
