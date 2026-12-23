@@ -144,9 +144,10 @@ body:has(.rt-layout) .language button { min-height: 32px; }
 .rt-five+.rt-five::before { content: ''; position: absolute; left: -12px; top: 0; bottom: 0; border-left: 1px solid var(--line); }
 .rt-five h3 { font: 700 16px/1.4 var(--display); padding-bottom: 7px; margin: 0; border-bottom: 1px solid var(--line); }
 .rt-five h3 span { font: 400 11px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; margin-left: 6px; color: var(--muted); }
-.rt-player { display: grid; grid-template-columns: 25px minmax(0, 1fr) 25px; align-items: center; gap: 6px; min-height: 49px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.rt-player { display: grid; grid-template-columns: 25px minmax(0, 1fr); align-items: center; gap: 6px; min-height: 49px; border-bottom: 1px solid var(--line); font-size: 12px; }
 .rt-player>span { font-size: 10px; color: var(--muted); }
-.rt-player>span:last-child { text-align: right; }
+.rt-jersey { margin-inline-start: 4px; white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rt-roster-player-main>.rt-jersey { margin-inline-start: 0; }
 .rt-player>strong { overflow-wrap: anywhere; }
 .rt-position { text-align: center; background: var(--soft); padding: 3px 0; border-radius: 2px; }
 .rt-player-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; min-width: 0; padding: 8px 0; }
@@ -303,7 +304,7 @@ body:has(.rt-layout) .language button { min-height: 32px; }
   .rt-fives { grid-template-columns: 1fr; gap: 17px; }
   .rt-five+.rt-five::before { display: none; }
   .rt-five h3 { font-size: 16px; }
-  .rt-player { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 8px; min-height: 47px; }
+  .rt-player { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; min-height: 47px; }
   .rt-player-main { gap: 3px 9px; }
   .rt-note { font-size: 12px; }
   .rt-detail-grid, .rt-comparison { grid-template-columns: 1fr; }
@@ -1005,7 +1006,27 @@ body:has(.rt-layout) .masthead-right { margin-left:auto; }
 .rt-stage[data-brief="in"] table .rt-live-divider th{padding-left:5px;font-size:11px;font-weight:600;color:var(--ink);background:rgba(45,99,105,.065)}
 .rt-stage[data-brief="in"] table thead tr>:first-child{width:32%}
 .rt-stage[data-brief="in"] table thead tr>:last-child{width:24%}
-.rt-stage[data-brief="in"] table[data-team-syncing] thead tr>:first-child{width:40%}
+/* Keep the same grid as scores and statistics arrive independently. */
+.rt-stage[data-brief="in"] .rt-watch-wait{color:var(--muted)}
+.rt-stage[data-brief="in"] table [data-band="syncing"]{font-size:11px}
+.rt-stage[data-brief="in"] table tbody[data-live-group="team"] [data-brief-key]{height:40px}
+.rt-stage[data-brief="in"] table tbody[data-live-group="team"] [data-band]{padding-block:4px}
+.rt-stage[data-brief="in"] table tbody[data-live-group="players"] [data-brief-key]{height:49px}
+.rt-stage[data-brief="in"] table .rt-live-player-stat{word-spacing:-1px}
+@container(max-width:320px){
+  .rt-stage[data-brief="in"] table .rt-live-player-stat{font-size:10px;word-spacing:-1px}
+}
+@container(min-width:900px){
+  .rt-stage[data-brief="in"] table tbody[data-live-group="team"] [data-brief-key]{height:33px}
+}
+.rt-stage[data-brief="in"] table [data-edge]{display:inline-block;margin-left:3px}
+.rt-stage[data-brief="in"] .rt-stage-head{align-items:center;min-height:32px;display:grid;grid-template-columns:1fr 1fr auto auto}
+.rt-stage[data-brief="in"] .rt-stage-head .rt-live-total{grid-column:4}
+@container(max-width:560px){
+  .rt-stage[data-brief="in"] .rt-stage-head{min-height:50px;display:grid;grid-template-columns:1fr auto;gap:3px 5px}
+  .rt-stage[data-brief="in"] .rt-live-receipt{grid-column:1/-1;grid-row:2}
+  .rt-stage[data-brief="in"] .rt-live-total{display:none}
+}
 .rt-stage[data-brief="in"] table thead tr>:nth-child(2){width:17%;color:var(--ink);font-weight:700}
 .rt-stage[data-brief="in"] table tr[data-brief-key]>th{padding-left:5px;box-shadow:inset 2px 0 var(--watch-ink,transparent)}
 .rt-stage[data-brief="in"] table tr[data-brief-key]>td:nth-child(2){background:rgba(45,99,105,.04)}
@@ -1022,3 +1043,38 @@ body:has(.rt-layout) .masthead-right { margin-left:auto; }
 
 @container(max-width:460px){.rt-stage[data-brief="in"] .rt-live-total{display:none}}
 @media(max-width:490px){.rt-stage[data-brief="in"] .rt-live-total{display:none}}
+
+/* Team-only live comparison. Keep the current value and the raw difference distinct. */
+.rt-stage[data-brief="in"] table.rt-matchup thead tr>:first-child{width:20%}
+.rt-stage[data-brief="in"] table.rt-matchup thead tr>:nth-child(2){width:17%}
+.rt-stage[data-brief="in"] table.rt-matchup thead tr>:nth-child(3){width:17%}
+.rt-stage[data-brief="in"] table.rt-matchup thead tr>:last-child{width:20%}
+.rt-stage[data-brief="in"] table.rt-matchup tr>*{padding-inline:2px}
+.rt-stage[data-brief="in"] table.rt-matchup .rt-versus{color:var(--muted);font-size:11px}
+.rt-stage[data-brief="in"] table.rt-matchup tr>.rt-paired-margin{text-align:center}
+.rt-stage[data-brief="in"] table.rt-matchup [data-edge],
+.rt-stage[data-brief="in"] table.rt-matchup [data-shift]{display:block;font-weight:650;font-size:11px;line-height:1.25;margin:0}
+@container(max-width:365px){
+ .rt-stage[data-brief="in"] table.rt-matchup tr>*{font-size:11px;padding-inline:1px;letter-spacing:-.2px}
+ .rt-stage[data-brief="in"] table.rt-matchup thead th,.rt-stage[data-brief="in"] table.rt-matchup .rt-versus{font-size:10px}
+ .rt-stage[data-brief="in"] table.rt-matchup thead tr>:first-child{width:18%}
+ .rt-stage[data-brief="in"] table.rt-matchup thead tr>:nth-child(2){width:18%}
+ .rt-stage[data-brief="in"] table.rt-matchup thead tr>:nth-child(3){width:17%}
+ .rt-stage[data-brief="in"] table.rt-matchup thead tr>:last-child{width:19%}
+}
+.rt-stage[data-brief="in"] table.rt-matchup tbody[data-live-group="team"] [data-band]{padding-block:1px}
+.rt-stage[data-brief="in"] table.rt-matchup [data-band]:has(small) .rt-stat-gap{display:none}
+@container(max-width:340px){
+ .rt-stage[data-brief="in"] table.rt-matchup thead tr>:first-child{width:20%}
+ .rt-stage[data-brief="in"] table.rt-matchup tr[data-brief-key]>th{font-size:10px;letter-spacing:-.3px;padding-left:3px}
+}
+
+/* A short gold underline means the cell changed, independent of direction. */
+@keyframes rt-watch-update {
+  0%, 60% { box-shadow: inset 0 -2px #c18a24; }
+  100% { box-shadow: inset 0 -2px transparent; }
+}
+.rt-stage[data-brief="in"] td[data-watch-changed] { animation: rt-watch-update 4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .rt-stage[data-brief="in"] td[data-watch-changed] { animation-timing-function: step-end; }
+}
